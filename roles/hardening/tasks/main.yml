@@ -1,0 +1,48 @@
+- name: Update packages
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install packages
+  ansible.builtin.apt:
+    name: "{{ security_packages }}"
+    state: present
+
+- name: SSH Security configuration
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?{{ item.key }}\\s+"
+    line: "{{ item.key }} {{ item.value }}"
+    validate: "/usr/sbin/sshd -t -f %s"
+  loop:
+    - key: PermitRootLogin
+      value: "{{ ssh_permit_root_login }}"
+    - key: PasswordAuthentication
+      value: "{{ ssh_password_authentication }}"
+    - key: PubkeyAuthentication
+      value: "{{ ssh_pubkey_authentication }}"
+  notify: Restart SSH
+
+- name: Allow SSH through firewall
+  community.general.ufw:
+    rule: allow
+    port: "{{ ssh_port | string }}"
+    proto: tcp
+
+- name: Enable UFW firewall
+  community.general.ufw:
+    state: enabled
+
+- name: Enable Fail2Ban
+  ansible.builtin.service:
+    name: fail2ban
+    enabled: true
+    state: started
+
+- name: Enable auto security updates
+  ansible.builtin.service:
+    name: unattended-upgrades
+    enabled: true
+    state: started
+
+  

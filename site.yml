@@ -1,0 +1,6 @@
+- name: Security hardening
+  hosts: testservers
+  become: true
+
+  roles:
+    - hardening

@@ -1,0 +1,14 @@
+
+security_packages:
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+
+ssh_port: 22
+
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+ssh_pubkey_authentication: "yes"
+
+firewall_allowed_ports:
+  - 22
