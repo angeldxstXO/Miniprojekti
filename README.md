@@ -44,6 +44,12 @@ The environment consists of two Debian 13 virtual machines running in VirtualBox
 +-----------------------------+
 ```
 
+## Implementation
+
+````bash
+git clone https://github.com/angeldxstXO/Miniprojekti.git  
+````
+
 ## Technologies Used
 
 - Debian 13 (Trixie)
@@ -251,6 +257,7 @@ failed=0
 - https://terokarvinen.com/ssh-public-key-login-without-password/  
 - https://terokarvinen.com/passwordless-sudo/
 - https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html
+- https://git-scm.com/
 - https://docs.github.com/en/get-started/using-git
 - https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax  
 
