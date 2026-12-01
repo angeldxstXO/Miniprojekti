@@ -6,6 +6,15 @@
 This mini project demonstrates security hardening using Ansible on Debian 13.
 The main objective is to automate server configuration and security management.
 
+## Project Results
+ 
+- Automated security hardening.  
+- SSH-based remote administration.  
+- Firewall management with UFW.  
+- SSH security configuration.  
+- Fail2ban installation and service management.  
+- Automated security update configuration. 
+
 ## Project Architecture
 
 The environment consists of two Debian 13 virtual machines running in VirtualBox.
@@ -53,6 +62,7 @@ git clone https://github.com/angeldxstXO/Miniprojekti.git
 ## Technologies Used
 
 - Debian 13 (Trixie)
+- VirtualBox
 - Ansible
 - OpenSSH
 - UFW Firewall
@@ -241,16 +251,7 @@ Expected result on the second execution:
 ```text
 changed=0
 failed=0
-```
-
-## Project Results
- 
-- Automated security hardening.  
-- SSH-based remote administration.  
-- Firewall management with UFW.  
-- SSH security configuration.  
-- Fail2ban installation and service management.  
-- Automated security update configuration.  
+``` 
 
 ## Resources
 - https://resources.cloudcops.com/blogs/ansible-for-configuration-management  
