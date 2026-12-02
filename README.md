@@ -252,6 +252,8 @@ Expected result on the second execution:
 changed=0
 failed=0
 ``` 
+<img width="1915" height="919" alt="image" src="https://github.com/user-attachments/assets/5ca5644b-b896-4e63-b9a4-574ce9e16052" />  
+
 
 ## Resources
 - https://resources.cloudcops.com/blogs/ansible-for-configuration-management  
